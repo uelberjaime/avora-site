@@ -1,0 +1,1453 @@
+/* ============================================================================
+   AVORA — Switch Minimalista de Tema & Modo Dark (Emily + Teodoro)
+   Paleta oliva-carvão profundo derivada do hero #222620 com contraste WCAG AA/AAA
+   ============================================================================ */
+
+/* --- 1. Switch Minimalista no Header (presente em ambos os temas) --- */
+.av-theme-slot {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+/* No Painel CEO, quando #logout está oculto no login, alinha o switch à direita */
+.topbar:has(#logout[hidden]) .av-theme-slot {
+  margin-left: auto;
+}
+
+/* Em Cloud/CEO/Cadastro, preserva separação silenciosa */
+.topbar #account + .av-theme-slot,
+.topbar .back + .av-theme-slot,
+.topbar #logout:not([hidden]) + .av-theme-slot {
+  padding-left: 10px;
+  border-left: 1px solid var(--edge, #d6d7cf);
+}
+
+.av-theme-slot .av-theme-switch,
+nav .av-theme-switch,
+.av-theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 52px;
+  height: 28px;
+  min-width: 52px;
+  min-height: 28px;
+  padding: 2px;
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid #d0d3c9;
+  background: #eceee7;
+  box-shadow: inset 0 1px 2px rgba(23, 24, 23, .06);
+  box-sizing: border-box;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+/* Alvo de toque mínimo 44px sem inflar a altura do header */
+.av-theme-switch::after {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
+}
+
+.av-theme-slot .av-theme-switch:hover,
+nav .av-theme-switch:hover,
+.av-theme-switch:hover {
+  background: #e3e6dc;
+  border-color: #aeb4a4;
+}
+
+.av-theme-slot .av-theme-switch:focus-visible,
+nav .av-theme-switch:focus-visible,
+.av-theme-switch:focus-visible {
+  outline: 3px solid #805b00;
+  outline-offset: 3px;
+}
+
+.av-theme-thumb {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(23, 24, 23, .09);
+  box-shadow: 0 1px 3px rgba(23, 24, 23, .16);
+  transform: translateX(0);
+  transition: transform 220ms cubic-bezier(.23, 1, .32, 1), background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.av-theme-switch:active .av-theme-thumb {
+  transform: translateX(0) scale(.93);
+}
+
+.av-theme-ico {
+  position: absolute;
+  z-index: 2;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+  transition: opacity 160ms ease, color 160ms ease;
+}
+
+.av-theme-sun {
+  left: 6.5px;
+  color: #9e7400;
+  opacity: 1;
+}
+
+.av-theme-moon {
+  right: 6.5px;
+  color: #666b60;
+  opacity: .52;
+}
+
+.av-theme-switch:hover .av-theme-moon {
+  opacity: .85;
+}
+
+/* Estado Dark no Switch */
+.av-theme-slot .av-theme-switch[aria-checked="true"],
+nav .av-theme-switch[aria-checked="true"],
+.av-theme-switch[aria-checked="true"] {
+  background: #232921;
+  border-color: #3c4438;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35);
+}
+
+.av-theme-slot .av-theme-switch[aria-checked="true"]:hover,
+nav .av-theme-switch[aria-checked="true"]:hover,
+.av-theme-switch[aria-checked="true"]:hover {
+  background: #2b3228;
+  border-color: #576250;
+}
+
+.av-theme-slot .av-theme-switch[aria-checked="true"]:focus-visible,
+nav .av-theme-switch[aria-checked="true"]:focus-visible,
+.av-theme-switch[aria-checked="true"]:focus-visible {
+  outline-color: #f2ce69;
+}
+
+.av-theme-switch[aria-checked="true"] .av-theme-thumb {
+  background: #2e352b;
+  border-color: rgba(242, 206, 105, .48);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .42);
+  transform: translateX(24px);
+}
+
+.av-theme-switch[aria-checked="true"]:hover .av-theme-thumb {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .42), 0 0 0 2px rgba(242, 206, 105, .14);
+}
+
+.av-theme-switch[aria-checked="true"]:active .av-theme-thumb {
+  transform: translateX(24px) scale(.93);
+}
+
+.av-theme-switch[aria-checked="true"] .av-theme-sun {
+  color: #8a9284;
+  opacity: .52;
+}
+
+.av-theme-switch[aria-checked="true"]:hover .av-theme-sun {
+  opacity: .88;
+}
+
+.av-theme-switch[aria-checked="true"] .av-theme-moon {
+  color: #f2ce69;
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .topbar #account + .av-theme-slot {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-theme-switch,
+  .av-theme-thumb,
+  .av-theme-ico {
+    transition: none !important;
+  }
+  .av-theme-switch:active .av-theme-thumb {
+    transform: translateX(0);
+  }
+  .av-theme-switch[aria-checked="true"]:active .av-theme-thumb {
+    transform: translateX(24px);
+  }
+}
+
+/* ============================================================================
+   2. TOKENS DO TEMA DARK AVORA (html[data-theme="dark"])
+   ============================================================================ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #121512;
+  --surface-1: #181c18;
+  --surface-2: #20251f;
+  --surface-3: #2a3028;
+  --input-bg: #141814;
+
+  --ink: #eceee6;
+  --secondary: #a7aea1;
+  --tertiary: #8a9284;
+  --paper: #121512;
+  --edge: #2c322a;
+  --edge-subtle: #232822;
+  --edge-strong: #3e463b;
+  --line: #2c322a;
+
+  --gold: #e5b828;
+  --gold-hover: #f2c638;
+  --gold-text: #f2ce69;
+  --gold-soft: rgba(246, 197, 41, .13);
+  --gold-border: rgba(246, 197, 41, .36);
+  --focus-ring: #f2ce69;
+
+  --ok-ink: #7cd693;
+  --ok-soft: rgba(74, 189, 108, .14);
+  --ok-border: rgba(124, 214, 147, .34);
+  --warn-ink: #f2c95d;
+  --warn-soft: rgba(242, 201, 93, .14);
+  --warn-border: rgba(242, 201, 93, .36);
+  --danger-ink: #f28b82;
+  --danger-soft: rgba(232, 93, 86, .15);
+  --danger-border: rgba(242, 139, 130, .36);
+  --info-ink: #8ec5eb;
+  --info-soft: rgba(110, 174, 224, .14);
+  --info-border: rgba(142, 197, 235, .34);
+
+  --overview-ink: #eceee6;
+  --overview-muted: #c2c7ba;
+  --overview-background: radial-gradient(ellipse at 100% 0%, #3a4028, transparent 58%), #1e231c;
+  --panel-shadow: 0 12px 32px rgba(0, 0, 0, .38);
+
+  background: var(--surface-0);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] body {
+  background: var(--surface-0);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] ::selection {
+  background: rgba(246, 197, 41, .28);
+  color: #f9f9f3;
+}
+
+html[data-theme="dark"] :focus-visible {
+  outline-color: var(--focus-ring);
+}
+
+/* ============================================================================
+   3. CLOUD SHELL, HEADER, FOOTER, HUB, LOGIN (prototipo/cloud.css)
+   ============================================================================ */
+html[data-theme="dark"] .app-header,
+html[data-theme="dark"] .app-footer {
+  background: var(--surface-1);
+  border-color: var(--edge);
+}
+
+html[data-theme="dark"] .cloud-name {
+  color: var(--secondary);
+  border-color: var(--edge);
+}
+
+html[data-theme="dark"] .hub-nav,
+html[data-theme="dark"] .institutional {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .hub-nav[aria-current],
+html[data-theme="dark"] .hub-nav:hover,
+html[data-theme="dark"] .sign-out:hover,
+html[data-theme="dark"] .user-menu-trigger:hover,
+html[data-theme="dark"] .user-menu-trigger[aria-expanded="true"] {
+  background: var(--surface-3);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .org-avatar {
+  background: var(--surface-3);
+  color: var(--gold-text);
+  border: 1px solid var(--edge-strong);
+}
+
+html[data-theme="dark"] .user-avatar {
+  background: var(--surface-2);
+  color: var(--gold-text);
+  border: 1px solid rgba(242, 206, 105, .36);
+}
+
+html[data-theme="dark"] .user-menu-popover {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .55);
+}
+
+html[data-theme="dark"] .user-menu-head {
+  background: var(--surface-1);
+  border-color: var(--edge);
+}
+
+html[data-theme="dark"] .user-menu-role {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .user-menu-action {
+  background: var(--surface-2);
+  color: var(--danger-ink);
+}
+
+html[data-theme="dark"] .user-menu-action:hover {
+  background: var(--danger-soft);
+}
+
+html[data-theme="dark"] .skip {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .hub-heading,
+html[data-theme="dark"] .iam-heading,
+html[data-theme="dark"] .iv-heading,
+html[data-theme="dark"] .pending-module,
+html[data-theme="dark"] .desk-overview,
+html[data-theme="dark"] .time-heading,
+html[data-theme="dark"] .act-head,
+html[data-theme="dark"] .web-head {
+  border: 1px solid #32392f;
+}
+
+/* Login */
+html[data-theme="dark"] .login-layout {
+  background: var(--surface-1);
+  border-color: var(--edge-strong);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .48);
+}
+
+html[data-theme="dark"] .field-wrap .cloud-icon {
+  color: var(--tertiary);
+}
+
+html[data-theme="dark"] .field-wrap:focus-within .cloud-icon {
+  color: var(--gold-text);
+}
+
+html[data-theme="dark"] .field-wrap input,
+html[data-theme="dark"] .live-panel :is(input:not([type=checkbox]), select, textarea) {
+  background: var(--input-bg);
+  color: var(--ink);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .field-wrap::after {
+  border-color: var(--gold);
+}
+
+html[data-theme="dark"] .cloud-error:not(:empty) {
+  color: var(--danger-ink);
+}
+
+html[data-theme="dark"] .cloud-submit {
+  background: var(--gold);
+  color: #141612;
+}
+
+html[data-theme="dark"] .cloud-submit:hover {
+  background: var(--gold-hover);
+}
+
+html[data-theme="dark"] .cloud-station-lock {
+  background: var(--gold-soft) !important;
+  border-color: var(--gold-border) !important;
+  color: var(--gold-text) !important;
+}
+
+/* Hub de Módulos */
+html[data-theme="dark"] .module-card {
+  background: var(--surface-1);
+  border-color: var(--edge);
+}
+
+html[data-theme="dark"] .module-card:hover {
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .module-card.module-active {
+  border-color: rgba(246, 197, 41, .34);
+}
+
+html[data-theme="dark"] .module-card.module-active:hover {
+  border-color: rgba(246, 197, 41, .58);
+}
+
+html[data-theme="dark"] .module-active .module-body {
+  background: linear-gradient(180deg, rgba(246, 197, 41, .07), transparent 65%), var(--surface-1);
+}
+
+html[data-theme="dark"] .module-icon {
+  background: var(--surface-2);
+  color: var(--secondary);
+}
+
+html[data-theme="dark"] .module-active .module-icon {
+  background: var(--gold);
+  color: #141612;
+}
+
+html[data-theme="dark"] .module-state {
+  background: rgba(24, 28, 24, .88);
+  border-color: var(--edge-strong);
+  color: var(--secondary);
+  backdrop-filter: blur(6px);
+}
+
+html[data-theme="dark"] .module-active .module-state {
+  background: rgba(22, 42, 28, .88);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+
+html[data-theme="dark"] .module-active .module-state::before {
+  background: #4abd6c;
+}
+
+html[data-theme="dark"] .pending-note,
+html[data-theme="dark"] .live-button {
+  background: var(--surface-1);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .live-button:hover,
+html[data-theme="dark"] .link-button:hover {
+  background: var(--surface-3);
+}
+
+html[data-theme="dark"] .cloud-crumb li + li::before {
+  color: var(--tertiary);
+}
+
+/* ============================================================================
+   4. LANDING INSTITUCIONAL (prototipo/landing.css)
+   ============================================================================ */
+html[data-theme="dark"] header:not(.app-header) {
+  background: var(--surface-1);
+  border-color: var(--edge);
+}
+
+html[data-theme="dark"] .portal {
+  background: var(--gold);
+  color: #141612;
+}
+
+html[data-theme="dark"] .portal:hover {
+  background: var(--gold-hover);
+}
+
+html[data-theme="dark"] .pillars {
+  background: var(--surface-1);
+  border-color: var(--edge);
+}
+
+html[data-theme="dark"] .support,
+html[data-theme="dark"] .list dd {
+  color: var(--secondary);
+}
+
+html[data-theme="dark"] .list > div {
+  border-color: var(--edge);
+}
+
+/* ============================================================================
+   5. CADASTRO DE EMPRESA (prototipo/cadastro.css) & PAINEL CEO (prototipo/ceo.css)
+   ============================================================================ */
+html[data-theme="dark"] #company-register .shell,
+html[data-theme="dark"] #login:not([hidden]),
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .ledger,
+html[data-theme="dark"] #details,
+html[data-theme="dark"] .board dialog {
+  background: var(--surface-1);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .cover {
+  color: var(--overview-ink);
+}
+
+html[data-theme="dark"] .cover p {
+  color: var(--overview-muted);
+}
+
+html[data-theme="dark"] .sheet input:not([type=checkbox]),
+html[data-theme="dark"] .board input,
+html[data-theme="dark"] .board dialog textarea,
+html[data-theme="dark"] dialog textarea,
+html[data-theme="dark"] dialog input {
+  background: var(--input-bg);
+  color: var(--ink);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .choices label {
+  background: var(--surface-2);
+  border-color: var(--edge);
+}
+
+html[data-theme="dark"] .choices label:has(:checked) {
+  background: var(--gold-soft);
+  border-color: rgba(246, 197, 41, .45);
+}
+
+html[data-theme="dark"] .choices input {
+  accent-color: var(--gold);
+}
+
+html[data-theme="dark"] #locked {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  border: 1px solid var(--warn-border);
+  border-radius: 8px;
+}
+
+html[data-theme="dark"] #error,
+html[data-theme="dark"] #loginError,
+html[data-theme="dark"] #actionError,
+html[data-theme="dark"] .danger {
+  color: var(--danger-ink) !important;
+}
+
+html[data-theme="dark"] #copy,
+html[data-theme="dark"] .board button:not(.gold),
+html[data-theme="dark"] .topbar button:not(.av-theme-switch):not(.user-menu-trigger):not(.user-menu-action),
+html[data-theme="dark"] dialog button:not(.gold):not(.dk-btn-primary):not(.desk-dialog-close) {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .board button:not(.gold):hover,
+html[data-theme="dark"] #copy:hover {
+  background: var(--surface-3);
+  border-color: var(--gold-text);
+}
+
+html[data-theme="dark"] .board .gold,
+html[data-theme="dark"] dialog .gold,
+html[data-theme="dark"] .primary-action {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #141612;
+}
+
+html[data-theme="dark"] .masterCard,
+html[data-theme="dark"] #temporary,
+html[data-theme="dark"] #done dl {
+  background: var(--surface-2);
+  border: 1px solid var(--edge);
+}
+
+html[data-theme="dark"] dialog::backdrop {
+  background: rgba(8, 10, 8, .72);
+  backdrop-filter: blur(4px);
+}
+
+/* ============================================================================
+   6. PILAR IAM (Fundação/Avora Modulos/IAM/iam.css)
+   ============================================================================ */
+html[data-theme="dark"] .iam-panel,
+html[data-theme="dark"] .iam-import-card,
+html[data-theme="dark"] .iam-policy-card,
+html[data-theme="dark"] .iam-choice-card,
+html[data-theme="dark"] .iam-pillar-card,
+html[data-theme="dark"] .iam-kpi-card,
+html[data-theme="dark"] .iam-tree-card,
+html[data-theme="dark"] .iam-sim-box,
+html[data-theme="dark"] .iam-hier-model-box,
+html[data-theme="dark"] .iam-search-results,
+html[data-theme="dark"] .iam-mass-list,
+html[data-theme="dark"] .iam-batch-bar {
+  background: var(--surface-1);
+  border-color: var(--edge);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .iam-stat,
+html[data-theme="dark"] .iam-readonly-box,
+html[data-theme="dark"] .iam-perm-item,
+html[data-theme="dark"] .iam-sim-item,
+html[data-theme="dark"] .iam-check-pill,
+html[data-theme="dark"] .iam-segmented,
+html[data-theme="dark"] .iam-access-step,
+html[data-theme="dark"] .iam-selected-chip,
+html[data-theme="dark"] .iam-tree-lineage span,
+html[data-theme="dark"] .iam-tree-unlinked,
+html[data-theme="dark"] .iam-kpi-pill,
+html[data-theme="dark"] .iam-import-file,
+html[data-theme="dark"] .iam-credential-box {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .iam-pillar-card.is-contracted,
+html[data-theme="dark"] .iam-choice-card[aria-pressed="true"],
+html[data-theme="dark"] .iam-kpi-card[aria-pressed="true"],
+html[data-theme="dark"] .iam-tree-card.is-leader {
+  background: linear-gradient(180deg, var(--gold-soft), transparent 72%), var(--surface-1);
+  border-color: var(--gold-border);
+}
+
+html[data-theme="dark"] .iam-table th,
+html[data-theme="dark"] .iam-mass-list thead th {
+  background: var(--surface-2);
+  color: var(--secondary);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .iam-table td,
+html[data-theme="dark"] .iam-mass-list td {
+  border-color: var(--edge-subtle);
+}
+
+html[data-theme="dark"] .iam-fields :is(input, select, textarea),
+html[data-theme="dark"] .iam-filters :is(input[type="search"], select),
+html[data-theme="dark"] .iam-policy-custom input,
+html[data-theme="dark"] .iam-batch-controls select,
+html[data-theme="dark"] .iam-hier-model-controls select {
+  background: var(--input-bg);
+  color: var(--ink);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .iam-btn-secondary,
+html[data-theme="dark"] .iam-navigation button:hover,
+html[data-theme="dark"] .iam-link:hover,
+html[data-theme="dark"] .iam-choice-card:hover,
+html[data-theme="dark"] .iam-perm-item:hover,
+html[data-theme="dark"] .iam-check-pill:hover,
+html[data-theme="dark"] .iam-kpi-card:hover,
+html[data-theme="dark"] .iam-search-item:hover:not(:disabled) {
+  background: var(--surface-3);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .iam-notice,
+html[data-theme="dark"] .iam-badge-warn {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+html[data-theme="dark"] .iam-badge-active,
+html[data-theme="dark"] .iam-import-result.is-ready {
+  background: var(--ok-soft);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+
+html[data-theme="dark"] .iam-badge-danger,
+html[data-theme="dark"] .iam-import-result.is-error {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+html[data-theme="dark"] .iam-badge-inactive,
+html[data-theme="dark"] .iam-perm-item.is-locked {
+  background: var(--surface-2);
+  border-color: var(--edge);
+  color: var(--tertiary);
+}
+
+/* ============================================================================
+   7. COLETA WS (Pilares/Coleta WS/dashboard/inventory.css)
+   ============================================================================ */
+html[data-theme="dark"] .iv-shell {
+  --iv-ink: #eceee6;
+  --iv-muted: #a7aea1;
+  --iv-line: #2c322a;
+}
+
+html[data-theme="dark"] .iv-health {
+  border: 1px solid var(--edge-strong);
+}
+
+html[data-theme="dark"] .iv-ram,
+html[data-theme="dark"] .iv-spec,
+html[data-theme="dark"] .iv-register {
+  background: var(--surface-1);
+  border-color: var(--edge);
+}
+
+html[data-theme="dark"] .iv-track {
+  background: var(--surface-3);
+}
+
+html[data-theme="dark"] .iv-search,
+html[data-theme="dark"] .iv-controls select,
+html[data-theme="dark"] .iv-history-fields input,
+html[data-theme="dark"] .iv-history-fields select {
+  background: var(--input-bg);
+  color: var(--ink);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .iv-table th {
+  background: var(--surface-2);
+  color: var(--secondary);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .iv-table td {
+  border-color: var(--edge-subtle);
+}
+
+html[data-theme="dark"] .iv-table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+html[data-theme="dark"] .iv-monitor {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--gold-text);
+}
+
+html[data-theme="dark"] .iv-status {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--secondary);
+}
+
+html[data-theme="dark"] .iv-online {
+  background: var(--ok-soft);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+
+html[data-theme="dark"] .iv-late {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+html[data-theme="dark"] .iv-status.iv-paused {
+  background: var(--surface-2);
+  border-color: var(--edge);
+  color: var(--tertiary);
+}
+
+html[data-theme="dark"] #iv-candidates {
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-text);
+}
+
+html[data-theme="dark"] #iv-candidates:hover {
+  background: rgba(246, 197, 41, .22);
+}
+
+html[data-theme="dark"] .iv-history-dialog {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .iv-history-dialog [data-close],
+html[data-theme="dark"] .iv-shell .iv-collect:disabled {
+  background: var(--surface-3);
+  border-color: var(--edge-strong);
+  color: var(--secondary);
+}
+
+/* ============================================================================
+   8. AVORA DESK — BANCADA AVANÇADA (Pilares/Avora Desk/live-desk.css)
+   ============================================================================ */
+html[data-theme="dark"] .desk-shell,
+html[data-theme="dark"] .desk-dialog {
+  --dk-ink: #eceee6;
+  --dk-canvas: #121512;
+  --dk-paper: #181c18;
+  --dk-surface: #20251f;
+  --dk-muted: #a7aea1;
+  --dk-line: #2c322a;
+  --dk-gold: #e5b828;
+  --dk-gold-hover: #f2c638;
+  --dk-accent: #f2ce69;
+  --dk-accent-line: rgba(242, 206, 105, .48);
+  --dk-accent-light: rgba(246, 197, 41, .13);
+  --dk-danger: #f28b82;
+}
+
+html[data-theme="dark"] .desk-shell .desk-filters input[type="search"],
+html[data-theme="dark"] .desk-shell .desk-filters select,
+html[data-theme="dark"] .desk-dialog input,
+html[data-theme="dark"] .desk-dialog select,
+html[data-theme="dark"] .desk-dialog textarea {
+  background: var(--input-bg);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .desk-shell .desk-triage-row[aria-pressed="true"] {
+  box-shadow: inset 2px 0 0 #e5b828, inset 0 0 0 1px rgba(246, 197, 41, .34);
+}
+
+html[data-theme="dark"] .desk-shell .desk-column {
+  background: var(--surface-1);
+  border: 1px solid var(--edge);
+}
+
+html[data-theme="dark"] .desk-shell .desk-card {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .desk-shell .desk-card:hover {
+  background: var(--surface-3);
+  border-color: var(--gold-border);
+}
+
+html[data-theme="dark"] .desk-shell .dk-blue,
+html[data-theme="dark"] .desk-dialog .dk-blue { --tone: #8ec5eb; --tint: rgba(110, 174, 224, .16); }
+html[data-theme="dark"] .desk-shell .dk-gold,
+html[data-theme="dark"] .desk-dialog .dk-gold { --tone: #f2ce69; --tint: rgba(246, 197, 41, .16); }
+html[data-theme="dark"] .desk-shell .dk-amber,
+html[data-theme="dark"] .desk-dialog .dk-amber { --tone: #f2c95d; --tint: rgba(242, 201, 93, .16); }
+html[data-theme="dark"] .desk-shell .dk-green,
+html[data-theme="dark"] .desk-dialog .dk-green { --tone: #7cd693; --tint: rgba(74, 189, 108, .16); }
+html[data-theme="dark"] .desk-shell .dk-red,
+html[data-theme="dark"] .desk-dialog .dk-red { --tone: #f28b82; --tint: rgba(232, 93, 86, .18); }
+html[data-theme="dark"] .desk-shell .dk-neutral,
+html[data-theme="dark"] .desk-dialog .dk-neutral { --tone: #c2c7ba; --tint: #2a3028; }
+html[data-theme="dark"] .desk-shell .dk-soon,
+html[data-theme="dark"] .desk-dialog .dk-soon { color: var(--warn-ink); }
+
+html[data-theme="dark"] .desk-dialog {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .58);
+}
+
+html[data-theme="dark"] .desk-dialog-close {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .desk-notice {
+  background: #2a3028;
+  border: 1px solid var(--gold-border);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .desk-shell .desk-recurrence-banner {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+html[data-theme="dark"] .desk-shell .desk-storm-bar,
+html[data-theme="dark"] .desk-dialog .desk-antinoise {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+}
+
+html[data-theme="dark"] .desk-shell .desk-exec-subtabs button[aria-pressed="true"] {
+  background: var(--gold);
+  color: #141612;
+}
+
+/* ============================================================================
+   9. AVORA TIME (Pilares/Avora Time/web/time.css)
+   ============================================================================ */
+html[data-theme="dark"] .time-card,
+html[data-theme="dark"] .time-mirror-card,
+html[data-theme="dark"] .time-filter-panel,
+html[data-theme="dark"] .time-req-card,
+html[data-theme="dark"] .time-modal-card {
+  background: var(--surface-1);
+  border-color: var(--edge);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .time-card h2,
+html[data-theme="dark"] .time-card h3,
+html[data-theme="dark"] .time-stat strong,
+html[data-theme="dark"] .time-user-meta strong,
+html[data-theme="dark"] .time-mirror-kpi-val,
+html[data-theme="dark"] .time-mirror-date-main,
+html[data-theme="dark"] .time-step-title,
+html[data-theme="dark"] .time-team-member-title h2,
+html[data-theme="dark"] .time-modal-head h3 {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .time-stat,
+html[data-theme="dark"] .time-mirror-kpi,
+html[data-theme="dark"] .time-punch-chip,
+html[data-theme="dark"] .time-user-chip,
+html[data-theme="dark"] .time-live-summary,
+html[data-theme="dark"] .time-day-context-strip,
+html[data-theme="dark"] .time-adjust-item-row,
+html[data-theme="dark"] .time-team-active-filter-bar,
+html[data-theme="dark"] .time-team-member-header,
+html[data-theme="dark"] .time-mode-tab {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .time-user-chip.is-selected,
+html[data-theme="dark"] .time-mode-tab.is-active,
+html[data-theme="dark"] button.time-stat-filter.is-active-filter {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+  color: var(--gold-text);
+}
+
+html[data-theme="dark"] .time-table th,
+html[data-theme="dark"] .time-day-table th,
+html[data-theme="dark"] .time-mirror-table thead th {
+  background: var(--surface-2);
+  color: var(--secondary);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .time-mirror-table-wrap {
+  border-color: var(--edge);
+  background: var(--surface-1);
+}
+
+html[data-theme="dark"] .time-mirror-table tbody td,
+html[data-theme="dark"] .time-table td,
+html[data-theme="dark"] .time-day-table td {
+  border-color: var(--edge-subtle);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .time-mirror-table tbody tr:hover td {
+  background: var(--surface-2);
+}
+
+html[data-theme="dark"] .time-mirror-table tbody tr.is-rest td,
+html[data-theme="dark"] .time-day-table tr.is-off td {
+  background: #161a16;
+  color: var(--secondary);
+}
+
+html[data-theme="dark"] .time-mirror-table tbody tr.is-today td {
+  background: rgba(246, 197, 41, .08);
+}
+
+html[data-theme="dark"] .time-input,
+html[data-theme="dark"] .time-form input,
+html[data-theme="dark"] .time-form select,
+html[data-theme="dark"] .time-form textarea,
+html[data-theme="dark"] .time-mirror-select {
+  background: var(--input-bg);
+  color: var(--ink);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .time-btn {
+  background: var(--gold);
+  color: #141612;
+}
+
+html[data-theme="dark"] .time-btn-secondary,
+html[data-theme="dark"] .time-icon-btn,
+html[data-theme="dark"] .time-btn-view-points,
+html[data-theme="dark"] .time-modal-close,
+html[data-theme="dark"] .time-punch-link {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .time-btn-secondary:hover,
+html[data-theme="dark"] .time-icon-btn:hover:not(:disabled),
+html[data-theme="dark"] .time-btn-view-points:hover,
+html[data-theme="dark"] .time-modal-close:hover,
+html[data-theme="dark"] .time-punch-link:hover,
+html[data-theme="dark"] .time-nav button:hover,
+html[data-theme="dark"] .time-user-chip:hover {
+  background: var(--surface-3);
+}
+
+html[data-theme="dark"] .time-badge.is-ok,
+html[data-theme="dark"] .time-day-status.is-ok,
+html[data-theme="dark"] .time-notice,
+html[data-theme="dark"] .time-mirror-official-bar.is-ok {
+  background: var(--ok-soft);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+
+html[data-theme="dark"] .time-badge.is-warn,
+html[data-theme="dark"] .time-day-status.is-warn,
+html[data-theme="dark"] .time-stat.is-warn,
+html[data-theme="dark"] .time-notice.is-warn,
+html[data-theme="dark"] .time-mirror-official-bar.is-pending {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+html[data-theme="dark"] .time-badge.is-critical,
+html[data-theme="dark"] .time-day-status.is-critical,
+html[data-theme="dark"] .time-stat.is-critical,
+html[data-theme="dark"] .time-notice.is-error,
+html[data-theme="dark"] .time-btn-danger {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+html[data-theme="dark"] .time-badge.is-info,
+html[data-theme="dark"] .time-day-status.is-info {
+  background: var(--info-soft);
+  border-color: var(--info-border);
+  color: var(--info-ink);
+}
+
+html[data-theme="dark"] .time-badge,
+html[data-theme="dark"] .time-day-status.is-muted,
+html[data-theme="dark"] .time-punch-extra-pill {
+  background: var(--surface-3);
+  color: var(--secondary);
+}
+
+/* ============================================================================
+   10. AVORA ACTIONS (Pilares/Avora Action/web/actions.css)
+   ============================================================================ */
+html[data-theme="dark"] .act-kpi,
+html[data-theme="dark"] .act-panel {
+  background: var(--surface-1);
+  border-color: var(--edge);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .act-kpi strong,
+html[data-theme="dark"] .act-panel h3,
+html[data-theme="dark"] .act-item strong {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .act-item,
+html[data-theme="dark"] .act-wait-preview,
+html[data-theme="dark"] .act-empty {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .act-item:has(.act-item-btn):hover {
+  background: var(--surface-3);
+}
+
+html[data-theme="dark"] .act-field input[type="text"],
+html[data-theme="dark"] .act-field input[type="datetime-local"],
+html[data-theme="dark"] .act-field select {
+  background: var(--input-bg);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .act-btn {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .act-btn:hover {
+  background: var(--surface-3);
+}
+
+html[data-theme="dark"] .act-btn-primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #141612;
+}
+
+html[data-theme="dark"] .act-btn-dark {
+  background: var(--surface-3);
+  border-color: var(--gold-border);
+  color: var(--gold-text);
+}
+
+html[data-theme="dark"] .act-notice,
+html[data-theme="dark"] .act-badge-gold {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+  color: var(--gold-text);
+}
+
+html[data-theme="dark"] .act-notice.act-notice-error {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+html[data-theme="dark"] .act-badge {
+  background: var(--surface-3);
+  color: var(--secondary);
+}
+
+html[data-theme="dark"] .act-badge-ok {
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+}
+
+html[data-theme="dark"] .act-badge-warn {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+
+/* ============================================================================
+   11. WEB INTELLIGENCE (Pilares/Web Intelligence/web/web.css)
+   ============================================================================ */
+html[data-theme="dark"] .web-shell {
+  --web-ink: #eceee6;
+  --web-ink-deep: #1e231c;
+  --web-muted: #a7aea1;
+  --web-subtle: #8a9284;
+  --web-canvas: #121512;
+  --web-paper: #121512;
+  --web-surface: #181c18;
+  --web-surface-soft: #20251f;
+  --web-edge: #2c322a;
+  --web-edge-strong: #3e463b;
+  --web-gold: #e5b828;
+  --web-gold-hover: #f2c638;
+  --web-gold-bronze: #f2ce69;
+  --web-shadow: 0 8px 24px rgba(0, 0, 0, .34);
+  --web-shadow-lift: 0 14px 32px rgba(0, 0, 0, .48);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .web-portal-shell {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .web-analytic-band.web-band-framed,
+html[data-theme="dark"] .web-plane-card,
+html[data-theme="dark"] .web-filter-card,
+html[data-theme="dark"] .web-gov-card,
+html[data-theme="dark"] .web-ext-empty-card,
+html[data-theme="dark"] .web-card,
+html[data-theme="dark"] .web-scope-bar,
+html[data-theme="dark"] .web-person-finder-card,
+html[data-theme="dark"] .web-int-kpi,
+html[data-theme="dark"] .web-int-toolbar,
+html[data-theme="dark"] .web-int-table-wrap,
+html[data-theme="dark"] .web-offenders-card,
+html[data-theme="dark"] .web-table-wrap,
+html[data-theme="dark"] .web-privacy-card,
+html[data-theme="dark"] .web-gov-stat,
+html[data-theme="dark"] .web-empty-hero,
+html[data-theme="dark"] .web-empty,
+html[data-theme="dark"] .web-donut-card,
+html[data-theme="dark"] .web-policy-card {
+  background: var(--surface-1);
+  border-color: var(--edge);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .web-top-slot,
+html[data-theme="dark"] .web-quick-kpi,
+html[data-theme="dark"] .web-detail-kpi,
+html[data-theme="dark"] .web-app-stat,
+html[data-theme="dark"] .web-segmented,
+html[data-theme="dark"] .web-int-search-box,
+html[data-theme="dark"] .web-int-action-btn,
+html[data-theme="dark"] .web-int-state-badge,
+html[data-theme="dark"] .web-offenders-callout {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .web-line-tooltip {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .48);
+}
+
+html[data-theme="dark"] .web-donut-center-svg-val,
+html[data-theme="dark"] .web-callout-label {
+  fill: var(--ink);
+}
+
+html[data-theme="dark"] .web-donut-center-svg-label,
+html[data-theme="dark"] .web-donut-center-svg-sub,
+html[data-theme="dark"] .web-callout-pct,
+html[data-theme="dark"] .web-line-axis-label {
+  fill: var(--secondary);
+}
+
+html[data-theme="dark"] .web-line-grid {
+  stroke: rgba(236, 238, 230, .08);
+}
+
+html[data-theme="dark"] .web-offender-top-badge {
+  background: var(--gold);
+  color: #141612;
+}
+
+html[data-theme="dark"] .web-shell :is(h2, h3, h4, strong, th) {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .web-shell :is(.web-muted, .web-sub, .web-band-sub, .web-card-sub, small) {
+  color: var(--secondary);
+}
+
+/* Elevação dos tons mais escuros da fileira 1 (Top 12) para recorte nítido no dark */
+html[data-theme="dark"] .web-tone-1 { background: #2c342b; border: 1px solid #404b3e; }
+html[data-theme="dark"] .web-tone-2 { background: #333d32; border: 1px solid #475445; }
+html[data-theme="dark"] .web-tone-3 { background: #3b4739; border: 1px solid #50604e; }
+html[data-theme="dark"] .web-tone-4 { background: #455243; border: 1px solid #5a6c58; }
+
+/* Mantém texto escuro (#141612) sobre os tiles dourados/claros da fileira 3 */
+html[data-theme="dark"] .web-tone-9,
+html[data-theme="dark"] .web-tone-10,
+html[data-theme="dark"] .web-tone-11,
+html[data-theme="dark"] .web-tone-12,
+html[data-theme="dark"] .web-tone-9 *,
+html[data-theme="dark"] .web-tone-10 *,
+html[data-theme="dark"] .web-tone-11 *,
+html[data-theme="dark"] .web-tone-12 * {
+  color: #141612;
+}
+
+/* Roscas e gráficos SVG no Web Intelligence */
+html[data-theme="dark"] .web-donut-svg path,
+html[data-theme="dark"] .web-donut-svg circle[stroke-dasharray] {
+  stroke: var(--surface-1);
+}
+
+html[data-theme="dark"] .web-donut-svg text,
+html[data-theme="dark"] .web-line-svg text {
+  fill: var(--ink);
+}
+
+html[data-theme="dark"] .web-line-svg line {
+  stroke: rgba(236, 238, 230, .09);
+}
+
+/* Gráfico de Ofensores em Intervalos */
+html[data-theme="dark"] .web-offender-row {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .web-offender-row.is-top {
+  background: linear-gradient(90deg, rgba(246, 197, 41, .14) 0%, var(--surface-2) 72%);
+  border-color: var(--gold-border);
+}
+
+html[data-theme="dark"] .web-offender-row:hover,
+html[data-theme="dark"] .web-offender-row.is-active {
+  background: var(--surface-3);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(246, 197, 41, .28);
+}
+
+html[data-theme="dark"] .web-offender-rank {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .web-offender-row.is-top .web-offender-rank {
+  background: var(--gold);
+  color: #141612;
+}
+
+html[data-theme="dark"] .web-offender-track {
+  background: var(--surface-0);
+  border: 1px solid var(--edge);
+}
+
+html[data-theme="dark"] .web-offender-seg.is-fg {
+  background: linear-gradient(90deg, #e5b828 0%, #f2ce69 100%);
+}
+
+html[data-theme="dark"] .web-offender-seg.is-bg {
+  background: linear-gradient(90deg, #4b5748 0%, #667562 100%);
+}
+
+html[data-theme="dark"] .web-offender-seg.is-gap {
+  background: #e08e36;
+}
+
+html[data-theme="dark"] .web-offender-bg-tag {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+/* Controles, combobox, inputs e tabelas do Web Intelligence */
+html[data-theme="dark"] .web-side-field input,
+html[data-theme="dark"] .web-side-field select,
+html[data-theme="dark"] .web-field input,
+html[data-theme="dark"] .web-field select,
+html[data-theme="dark"] .web-field textarea,
+html[data-theme="dark"] .web-search-input,
+html[data-theme="dark"] .web-int-select,
+html[data-theme="dark"] .web-classify-inline select,
+html[data-theme="dark"] .web-classify-inline input {
+  background: var(--input-bg);
+  color: var(--ink);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .web-person-dropdown {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+}
+
+html[data-theme="dark"] .web-person-option:hover,
+html[data-theme="dark"] .web-person-option.is-highlighted,
+html[data-theme="dark"] .web-person-option[aria-selected="true"] {
+  background: var(--surface-3);
+}
+
+html[data-theme="dark"] .web-person-id-pill,
+html[data-theme="dark"] .web-top12-base-pill,
+html[data-theme="dark"] .web-top8-base-pill,
+html[data-theme="dark"] .web-mini-chip,
+html[data-theme="dark"] .web-day-chip,
+html[data-theme="dark"] .web-person-chip,
+html[data-theme="dark"] .web-domain-people-box,
+html[data-theme="dark"] .web-domain-person-item,
+html[data-theme="dark"] .web-status-row,
+html[data-theme="dark"] .web-sim-box,
+html[data-theme="dark"] .web-rollback-inline,
+html[data-theme="dark"] .web-active-chips-bar,
+html[data-theme="dark"] .web-int-subitem,
+html[data-theme="dark"] .web-int-bar {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .web-active-chip,
+html[data-theme="dark"] .web-period-pill[aria-pressed="true"],
+html[data-theme="dark"] .web-day-chip[aria-pressed="true"],
+html[data-theme="dark"] .web-person-chip[aria-pressed="true"],
+html[data-theme="dark"] .web-mini-chip.is-selected,
+html[data-theme="dark"] .web-domain-row.is-highlighted,
+html[data-theme="dark"] .web-privacy-card.is-active {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+  color: var(--gold-text);
+}
+
+html[data-theme="dark"] .web-btn {
+  background: var(--surface-2);
+  border-color: var(--edge-strong);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .web-btn:hover:not(:disabled) {
+  background: var(--surface-3);
+}
+
+html[data-theme="dark"] .web-btn-primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #141612;
+}
+
+html[data-theme="dark"] .web-btn-dark {
+  background: var(--surface-3);
+  border-color: var(--gold-border);
+  color: var(--gold-text);
+}
+
+html[data-theme="dark"] .web-btn-danger {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+html[data-theme="dark"] .web-table th,
+html[data-theme="dark"] .web-int-table thead th,
+html[data-theme="dark"] .web-int-day-row td {
+  background: var(--surface-2);
+  color: var(--secondary);
+  border-color: var(--edge-strong);
+}
+
+html[data-theme="dark"] .web-table td,
+html[data-theme="dark"] .web-int-table td {
+  border-color: var(--edge-subtle);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .web-table tbody tr:hover td,
+html[data-theme="dark"] .web-int-table tbody tr:hover td,
+html[data-theme="dark"] .web-domain-row:hover {
+  background: var(--surface-2);
+}
+
+html[data-theme="dark"] .web-int-subrow td {
+  background: #151915;
+}
+
+html[data-theme="dark"] .web-pill {
+  background: var(--surface-3);
+  color: var(--secondary);
+}
+html[data-theme="dark"] .web-pill-ok,
+html[data-theme="dark"] .web-notice.web-notice-ok {
+  background: var(--ok-soft);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+html[data-theme="dark"] .web-pill-warn,
+html[data-theme="dark"] .web-notice,
+html[data-theme="dark"] .web-banner-inactive,
+html[data-theme="dark"] .web-bg-callout,
+html[data-theme="dark"] .web-callout-user {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+html[data-theme="dark"] .web-pill-danger,
+html[data-theme="dark"] .web-notice.web-notice-error,
+html[data-theme="dark"] .web-sim-box.has-conflicts {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+html[data-theme="dark"] .web-pill-info {
+  background: var(--info-soft);
+  border-color: var(--info-border);
+  color: var(--info-ink);
+}
+
+/* ============================================================================
+   12. HARMONIA AVR CONTROL (sem alterar lógica do pilar Control)
+   ============================================================================ */
+html[data-theme="dark"] .ctrl-shell:not(.ctrl-light) {
+  --ctrl-rail: #121512;
+  --ctrl-bg: #161a16;
+  --ctrl-panel: #181c18;
+  --ctrl-surface: #20251f;
+  --ctrl-surface-hover: #2a3028;
+}
